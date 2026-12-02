@@ -68,7 +68,7 @@ write_files:
     content: |
       [Service]
       ExecStart=
-      ExecStart=/usr/bin/rex server run --log-format text --extra-listen tailnet://:7297 --tailscaled-socket /run/tailscale/tailscaled.sock
+      ExecStart=/usr/bin/rex server run --log-format text --extra-listen tailnet://:7297 --tailscaled-socket /run/tailscale/tailscaled.sock --tailnet-allow-identified
   # The Mac LaunchAgent forwards its gpg-agent extra socket to
   # /run/user/1000/gnupg/S.gpg-agent; the directory must exist before ssh
   # connects, and a local agent must never take the socket.
