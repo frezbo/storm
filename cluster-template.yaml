@@ -3,12 +3,6 @@ kind: Cluster
 name: storm
 kubernetes:
   version: 1.37.3
-  manifests:
-    # Native BuildKit needs ContainerConfig seccompProfile (Talos v1.15.0-beta.0),
-    # which Omni v1.13.3's embedded machinery rejects as an unknown key.
-    - name: buildkitd
-      mode: full
-      file: cluster-server/buildkitd.yaml
 talos:
   version: v1.15.0-beta.1
 features:
@@ -59,3 +53,4 @@ patches:
   - file: patches/libvirtd.yaml
   - file: patches/vm-dev.yaml
   - file: patches/container-storm-attest.yaml
+  - file: patches/container-buildkitd.yaml

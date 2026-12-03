@@ -1,6 +1,7 @@
-# buildkitd as a Talos container (was the cluster-server/buildkitd.yaml
-# Deployment). The ConfigMap is now an EtcFileConfig written to
-# /etc/buildkit/buildkitd.toml on the host and bind-mounted read-only.
+# buildkitd as a Talos container (was a Kubernetes Deployment applied
+# through the Omni template's manifests). The ConfigMap is now an
+# EtcFileConfig written to /etc/buildkit/buildkitd.toml on the host and
+# bind-mounted read-only.
 # Cache stays on the `buildkitd` user volume (/var/mnt/buildkitd).
 # Host networking keeps it reachable at tcp://storm.frezbo.lan:1234.
 # Needs Talos >= v1.15.0-beta.0 (writable sysfs, seccompProfile).
@@ -9,8 +10,7 @@ apiVersion: v1alpha1
 kind: EtcFileConfig
 name: buildkit/buildkitd.toml
 mode: 0o644
-contents: |
-  # config reference: https://docs.docker.com/build/buildkit/toml-configuration
+contents: |-
   [grpc]
     address = [ "tcp://0.0.0.0:1234" ]
 
@@ -32,10 +32,11 @@ contents: |
   [[worker.oci.gcpolicy]]
     keepDuration = "336h"  # 14d
 
-  # Final hammer: match everything to enforce the cap.
+  # Final hammer: match everything to enforce the cap, keeping 25% of the
+  # volume free.
   [[worker.oci.gcpolicy]]
     all           = true
-    maxUsedSpace  = "95%"
+    minFreeSpace  = "25%"
     reservedSpace = "250GB"
 ---
 apiVersion: v1alpha1
