@@ -40,6 +40,7 @@ brew "terraform-docs"
 brew "topgrade"
 brew "tree"
 brew "typst"
+brew "wakatime-cli"
 brew "worktrunk"
 brew "yq"
 
