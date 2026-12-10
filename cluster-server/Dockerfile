@@ -13,5 +13,7 @@ USER root
 WORKDIR /tmp
 
 COPY --from=talosctl /talosctl /usr/local/bin/talosctl
+COPY --from=ghcr.io/siderolabs/talosctl-cni-bundle:v1.15.0@sha256:4fddc0978401f83ac6e73807b45f76a3f8b6feb883f56089614585956e69a177 /opt/cni/bin /opt/cni/bin
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 
-ENTRYPOINT ["/usr/local/bin/talosctl", "remote-provision-launch"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

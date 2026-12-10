@@ -14,7 +14,7 @@
 apiVersion: v1alpha1
 kind: ContainerConfig
 name: talos-cluster-server
-image: storm.goose-piano.ts.net:5000/talos-cluster-server@sha256:3de49dd339ce316459c8168b85d382b921adf7101636b0c4fd8b77048c82eacf
+image: storm.goose-piano.ts.net:5000/talos-cluster-server@sha256:592819b82b45980fbb8cbe75a1e10e8ef14904017bba71ab22867397cf95b3b6
 args:
   - --listen=0.0.0.0:50100
   - --state-dir=/var/mnt/talos-clusterserver
