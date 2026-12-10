@@ -68,7 +68,7 @@ write_files:
     content: |
       [Service]
       ExecStart=
-      ExecStart=/usr/bin/rex server run --log-format text --extra-listen tailnet://:7297 --tailscaled-socket /run/tailscale/tailscaled.sock --tailnet-allow-identified
+      ExecStart=/usr/bin/rex server run --log-format text --extra-listen tailnet://:7297 --tailscaled-socket /run/tailscale/tailscaled.sock
   # The Mac LaunchAgent forwards its gpg-agent extra socket to
   # /run/user/1000/gnupg/S.gpg-agent; the directory must exist before ssh
   # connects, and a local agent must never take the socket.
@@ -92,5 +92,5 @@ runcmd:
   # write_files creates ~/.gnupg with the default 0755; gpg wants 0700.
   - chmod 700 /home/frezbo/.gnupg
   - until [ -S /run/user/1000/bus ]; do sleep 1; done; sudo -u frezbo XDG_RUNTIME_DIR=/run/user/1000 systemctl --user enable rex.service podman.socket
-  - tailscale up --ssh --operator=frezbo --hostname=storm-dev --advertise-tags=tag:storm-dev
+  - tailscale up --ssh --operator=frezbo --hostname=storm-dev
   - sudo -u frezbo XDG_RUNTIME_DIR=/run/user/1000 systemctl --user restart rex.service
